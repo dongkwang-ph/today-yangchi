@@ -850,8 +850,9 @@ let wl=null,wlWant=false,wlWarned=false;
 async function keepAwake(on){wlWant=on;
   if(!on){const w=wl;wl=null;try{w&&await w.release()}catch(e){}return}
   if(wl)return;
-  if(!("wakeLock" in navigator)){if(!wlWarned){wlWarned=true;toast("이 브라우저는 화면 꺼짐을 못 막아요. 휴대폰 화면 꺼짐 시간을 늘려 주세요")}return}
-  try{wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null});if(!wlWant)keepAwake(false)}catch(e){}
+  const warn=()=>{if(!wlWarned){wlWarned=true;toast("화면 꺼짐을 막지 못했어요. 휴대폰 화면 꺼짐 시간을 늘려 주세요")}};
+  if(!("wakeLock" in navigator))return warn();
+  try{wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null});if(!wlWant)keepAwake(false)}catch(e){if(document.visibilityState==="visible")warn()}
 }
 document.addEventListener("visibilitychange",()=>{if(wlWant&&document.visibilityState==="visible")keepAwake(true)});
 const now=()=>performance.now();
