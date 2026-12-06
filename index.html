@@ -123,12 +123,12 @@ body.running section.view{padding:0}
 .rinfo{min-width:0}.rinfo .sname{font-size:13px}.rinfo .zone-now{font-size:clamp(18px,5vw,24px);margin:2px 0 0;line-height:1.2}
 .rtop .bar{margin:2px 0 0;height:8px}
 .stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.rmid{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:12px;align-items:center;flex:none}
-.rmid .mirror{border-radius:120px 120px 20px 20px;padding:8px 6px 4px;max-width:none;cursor:inherit}
-.rmid .mirror svg{max-height:26vh;max-height:26dvh;margin:0 auto}
-.rmid .tip{font-size:15.5px;line-height:1.5}
-.stage.is-big .rmid{grid-template-columns:minmax(0,1fr)}.stage.is-big .mirror{display:none}
-.ranim{flex:1;min-height:120px;display:flex;justify-content:center}
+.rmid{display:contents}
+.rmid .mirror{flex:0 1 auto;min-height:0;display:flex;justify-content:center;border-radius:28px;padding:6px 4px;max-width:none;cursor:inherit}
+.rmid .mirror svg{width:100%;height:auto;max-height:100%;max-width:100%}
+.rmid .tip{flex:none;font-size:16px;line-height:1.5;text-align:center;padding:0 4px}
+.stage.is-big .mirror{display:none}.stage.is-big .tip{text-align:left}
+.ranim{flex:1 1 0;min-height:150px;display:flex;justify-content:center}
 .ranim .dsvg,.ranim .rbig{height:100%;display:flex;justify-content:center;border-radius:14px;overflow:hidden}
 .ranim .dsvg:empty,.ranim .rbig:empty{display:none}
 .ranim svg{width:auto!important;height:100%!important;max-width:100%!important;max-height:none!important}
@@ -290,7 +290,7 @@ th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vert
     </div>
     <div class="between" id="between" hidden></div>
     <div class="stage" id="stage" aria-label="눌러서 멈춤 또는 이어서">
-      <div class="rmid"><div class="mirror"><svg id="map" viewBox="0 0 300 370" role="img" aria-label="거울로 본 치아 지도"></svg></div><div class="tip" id="ztip"></div></div>
+      <div class="rmid"><div class="mirror"><svg id="map" viewBox="0 24 300 322" role="img" aria-label="거울로 본 치아 지도"></svg></div><div class="tip" id="ztip"></div></div>
       <div class="ranim"><div class="dsvg" id="dsvg"></div><div class="rbig" id="big"></div></div>
       <div class="paused">멈춤 · 눌러서 이어서</div>
     </div>
@@ -695,7 +695,7 @@ function teeth(hz){
     g+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${w}" ry="${h}" transform="rotate(${ang.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${on?(hz.surf==='c'?'var(--coral)':'var(--mint)'):'var(--tooth)'}" stroke="var(--toothl)" stroke-width="1.5"/>`;
   }
   return `<path d="M40 172 Q150 -20 260 172" fill="none" stroke="var(--gum)" stroke-width="34" stroke-linecap="round" opacity=".55"/><path d="M40 198 Q150 390 260 198" fill="none" stroke="var(--gum)" stroke-width="34" stroke-linecap="round" opacity=".55"/>${g}
-   <text x="150" y="20" text-anchor="middle" class="side">윗니</text><text x="150" y="364" text-anchor="middle" class="side">아랫니</text><text x="292" y="190" text-anchor="end" class="side">내 오른쪽</text><text x="8" y="190" class="side">내 왼쪽</text>`;
+   <text x="150" y="134" text-anchor="middle" class="side">윗니</text><text x="150" y="246" text-anchor="middle" class="side">아랫니</text><text x="292" y="190" text-anchor="end" class="side">내 오른쪽</text><text x="8" y="190" class="side">내 왼쪽</text>`;
 }
 function mapZone(z){
   let hl='';
@@ -1161,7 +1161,7 @@ $('#instExt').onclick=openExt;$('#instExt2').onclick=openExt;$('#instLater').onc
 $('#qrImg').innerHTML=qrSvg(APPURL+'?from=qr',5);
 $('#qrShare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'오늘의 양치',text:'2분 양치 안내 앱',url:APPURL+'?from=qr'});return}await navigator.clipboard.writeText(APPURL+'?from=qr');toast('링크를 복사했어요')}catch(e){}};
 instRender();
-const APP_VER='1.4.0',APP_DATE='2026.12.06';
+const APP_VER='1.4.1',APP_DATE='2026.12.06';
 $('#appfoot').innerHTML=`<b>오늘의 양치</b> v${APP_VER} · ${APP_DATE} 업데이트 · ${isStand?'앱으로 실행 중':'웹에서 실행 중'}<br>국내외 치과 가이드라인 참고 · 의학적 진단을 대신하지 않아요`;
 if(FROMQR&&!isStand)openInst();else if(!D.onboarded)openOnb();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
