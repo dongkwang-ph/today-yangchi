@@ -1,5 +1,5 @@
 /* 오늘의 양치 서비스 워커: 화면은 인터넷 우선(새 버전 바로 반영), 끊기면 저장본으로 열기 */
-const CACHE = 'yangchi-v3';
+const CACHE = 'yangchi-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
