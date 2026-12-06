@@ -1087,7 +1087,7 @@ function instGuide(){
   if(isIOS)return {msg:'세 번만 누르면 끝나요.',steps:['공유 버튼 <b>네모에 ↑</b>을 눌러요 (Safari는 화면 아래, Chrome은 주소창 오른쪽)','목록을 올려 <b>홈 화면에 추가</b>','오른쪽 위 <b>추가</b>']};
   if(bip)return {msg:'버튼 한 번이면 설치돼요. 설치하면 인터넷이 없어도 열려요.',steps:[]};
   if(isAndroid)return {msg:'삼성 인터넷은 아래 메뉴 ≡ → 현재 페이지 추가 → 홈 화면.',steps:['오른쪽 위 메뉴 <b>⋮</b>','<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>','<b>설치</b>']};
-  return {msg:'휴대폰에는 아래 QR을 카메라로 찍어 설치하세요. PC는 주소창 오른쪽 설치 아이콘으로 설치할 수 있어요.',steps:[]};
+  return {msg:'휴대폰에는 설정 탭의 QR을 카메라로 찍어 설치하세요. PC는 주소창 오른쪽 설치 아이콘으로 설치할 수 있어요.',steps:[]};
 }
 function instRender(){
   const g=instGuide();
