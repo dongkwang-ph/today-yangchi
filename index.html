@@ -108,6 +108,37 @@ select,input[type=date]{min-height:44px;border-radius:12px;border:2px solid var(
 .bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--coral));transition:width .25s linear}
 .between{background:var(--soft);border-radius:22px;padding:20px;display:grid;gap:12px;border:2px solid var(--mint)}
 .between ul{margin:0;padding-left:20px}
+/* 양치 중: 한 화면 모드 */
+body.running header,body.running .appfoot,body.running #v-today>:not(#runner){display:none!important}
+body.running section.view{padding:0}
+#runner{display:flex;flex-direction:column;gap:10px;height:100vh;height:100dvh;max-width:620px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom))}
+#runner[hidden]{display:none}
+.rtop{display:grid;gap:6px}
+.rrow{display:flex;align-items:center;gap:6px}
+.rrow .stepper{flex:1;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.rrow .stepper li{white-space:nowrap;font-size:12.5px;padding:3px 10px}
+.ib{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;display:grid;place-items:center;padding:0}
+.rclock{display:flex;align-items:center;gap:18px}
+.rclock .clock{font-size:clamp(52px,15vw,72px)}
+.rinfo{min-width:0}.rinfo .sname{font-size:13px}.rinfo .zone-now{font-size:clamp(18px,5vw,24px);margin:2px 0 0;line-height:1.2}
+.rtop .bar{margin:2px 0 0;height:8px}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rmid{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:12px;align-items:center;flex:none}
+.rmid .mirror{border-radius:120px 120px 20px 20px;padding:8px 6px 4px;max-width:none;cursor:inherit}
+.rmid .mirror svg{max-height:26vh;max-height:26dvh;margin:0 auto}
+.rmid .tip{font-size:15.5px;line-height:1.5}
+.stage.is-big .rmid{grid-template-columns:minmax(0,1fr)}.stage.is-big .mirror{display:none}
+.ranim{flex:1;min-height:120px;display:flex;justify-content:center}
+.ranim .dsvg,.ranim .rbig{height:100%;display:flex;justify-content:center;border-radius:14px;overflow:hidden}
+.ranim .dsvg:empty,.ranim .rbig:empty{display:none}
+.ranim svg{width:auto!important;height:100%!important;max-width:100%!important;max-height:none!important}
+.stage .paused{position:absolute;inset:0;display:none;place-items:center;font-family:Jua,sans-serif;font-size:30px;background:color-mix(in srgb,var(--bg) 65%,transparent);border-radius:18px;z-index:2}
+.stage.is-paused .paused{display:grid}
+#runner>.ctrls{flex:none}#runner>.ctrls .btn{flex:1}
+#runner .between{padding:14px;gap:8px}
+.nextgo{width:100%;font-size:19px}
+.blinks{display:flex;justify-content:center;gap:6px;color:var(--mute)}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:15px;min-height:40px;padding:0 6px}
 /* 애니메이션 */
 svg.an{display:block;width:100%;height:auto}
 svg.fy{transform:scaleY(-1)}svg.fx{transform:scaleX(-1)}svg.fx.fy{transform:scale(-1,-1)}
@@ -198,7 +229,7 @@ th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vert
 .sheet{position:fixed;inset:0;background:rgba(4,20,24,.55);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:16px}.sheet.on{display:flex}
 .panel{background:var(--bg);border-radius:24px;padding:22px;width:min(560px,100%);display:grid;gap:16px;max-height:90vh;overflow:auto}
 .panel.wide{width:min(980px,100%)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;transition:transform .3s;z-index:10;font-weight:500;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;transition:transform .3s;z-index:10;font-weight:500;width:max-content;max-width:calc(100vw - 32px);text-align:center;line-height:1.4}
 .toast.on{transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.bar b,.toast{transition:none}}
 @media (max-width:900px){.cal-wrap,.method,.plan,.slots{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -251,28 +282,22 @@ th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vert
   </div>
 
   <div id="runner" hidden>
-    <ol class="stepper" id="stepper"></ol>
-    <div class="coach">
-      <div class="mirror" id="stage" aria-label="눌러서 멈춤 또는 이어서">
-        <svg id="map" viewBox="0 0 300 370" role="img" aria-label="거울로 본 치아 지도"></svg>
-        <div id="big"></div>
-        <div class="paused">멈춤 · 눌러서 이어서</div>
-      </div>
-      <div>
-        <div class="sname" id="sname"></div>
-        <div class="clock" id="clock">0:00</div>
-        <div class="zone-now" id="zname"></div>
-        <div class="demo"><div class="dsvg" id="dsvg"></div><div class="tip" id="ztip"></div></div>
-        <div class="bar"><b id="bar"></b></div>
-        <div class="ctrls" id="ctrls">
-          <button class="btn main" id="pause">멈춤</button>
-          <button class="btn" id="nseg">다음 →</button>
-          <button class="btn" id="unfit" hidden>이 틈 안 들어가요</button>
-          <button class="btn ghost" id="sskip">이 단계 건너뛰기</button>
-          <button class="btn ghost" id="stop">그만하기</button>
-        </div>
-        <div class="between" id="between" hidden></div>
-      </div>
+    <div class="rtop">
+      <div class="rrow"><ol class="stepper" id="stepper"></ol>
+        <button class="ib" id="pause" aria-label="멈춤">⏸</button><button class="ib" id="stop" aria-label="그만하기">✕</button></div>
+      <div class="rclock"><div class="clock" id="clock">0:00</div><div class="rinfo"><div class="sname" id="sname"></div><div class="zone-now" id="zname"></div></div></div>
+      <div class="bar"><b id="bar"></b></div>
+    </div>
+    <div class="between" id="between" hidden></div>
+    <div class="stage" id="stage" aria-label="눌러서 멈춤 또는 이어서">
+      <div class="rmid"><div class="mirror"><svg id="map" viewBox="0 0 300 370" role="img" aria-label="거울로 본 치아 지도"></svg></div><div class="tip" id="ztip"></div></div>
+      <div class="ranim"><div class="dsvg" id="dsvg"></div><div class="rbig" id="big"></div></div>
+      <div class="paused">멈춤 · 눌러서 이어서</div>
+    </div>
+    <div class="ctrls" id="ctrls">
+      <button class="btn" id="nseg">다음 구역 →</button>
+      <button class="btn" id="unfit" hidden>이 틈 안 들어가요</button>
+      <button class="btn ghost" id="sskip">건너뛰기</button>
     </div>
   </div>
 </section>
@@ -584,7 +609,7 @@ function flossScene(id){
    ${strand(front,'stroke="var(--ink)" stroke-width="2.4"')}${finger(0,'front')}${inset}${caps}`;
 }
 const ANIM={roll:(i,f)=>scProfile(i,f,'roll'),bass:(i,f)=>scProfile(i,f,'bass'),front:(i,f)=>scProfile(i,f,'front'),chew:scChew,ebrush:scEbrush,floss:flossScene,ypick:scYpick,ibrush:scIbrush,water:scWater,tongue:scTongue,tbrush:(i,f)=>scTongue(i,f,1),swish:scSwish};
-const anim=(k,flip='')=>`<svg class="an" viewBox="0 -12 290 238" aria-hidden="true">${ANIM[k](++uid,flip)}</svg>`;
+const anim=(k,flip='')=>{const i=++uid;return `<svg class="an" viewBox="0 -12 290 238" aria-hidden="true"><clipPath id="ac${i}"><rect y="-12" width="290" height="238"/></clipPath><g clip-path="url(#ac${i})">${ANIM[k](i,flip)}</g></svg>`};
 function hourglass(){return `<svg viewBox="0 0 200 230" style="display:block;width:100%;max-height:440px" role="img" aria-label="모래시계">
  <defs><clipPath id="hgc"><path d="M58 20 C58 72 92 94 97 115 C92 136 58 158 58 210 H142 C142 158 108 136 103 115 C108 94 142 72 142 20Z"/></clipPath></defs>
  <rect x="38" y="8" width="124" height="14" rx="6" fill="var(--mintd)"/><rect x="38" y="208" width="124" height="14" rx="6" fill="var(--mintd)"/>
@@ -864,7 +889,8 @@ function startRoutine(list,slot,later){
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
   keepAwake(true);
   run={slot,later,steps:list.map(id=>({id,st:'todo',secs:0})),i:0,start:Date.now()};
-  $('#planner').hidden=true;$('#runner').hidden=false;window.scrollTo({top:0});startStep(0);
+  $('#planner').hidden=true;$('#runner').hidden=false;document.body.classList.add('running');
+  if(!(history.state&&history.state.run))history.pushState({run:1},'');window.scrollTo({top:0});startStep(0);
 }
 function startStep(i){
   run.i=i;const s=run.steps[i],def=STEP[s.id];
@@ -872,8 +898,8 @@ function startStep(i){
   if(!run.segs.length){s.st='skip';return between()}
   $('#between').hidden=true;$('#ctrls').hidden=false;$('#unfit').hidden=s.id!=='ibrush';
   $('#sname').textContent=`${i+1}/${run.steps.length}단계 · ${def.name}${s.id==='ebrush'?' · 칫솔 켜고 바로 시작':''}`;
-  $('#map').style.display=def.kind==='big'?'none':'';$('#big').innerHTML=def.kind==='big'?def.big():'';calm($('#big'));
-  $('#pause').textContent='멈춤';$('#stage').classList.remove('is-paused');
+  $('#stage').classList.toggle('is-big',def.kind==='big');$('#big').innerHTML=def.kind==='big'?def.big():'';$('#dsvg').innerHTML='';calm($('#big'));
+  $('#pause').textContent='⏸';$('#stage').classList.remove('is-paused');
   renderStepper();tick();
 }
 function tick(){
@@ -902,17 +928,19 @@ function stepDone(){
 }
 function between(){
   run.phase='between';cancelAnimationFrame(run.raf);renderStepper();
-  $('#ctrls').hidden=true;$('#bar').style.width='100%';$('#clock').textContent='0:00';$('#stage').classList.remove('is-paused');
+  $('#ctrls').hidden=true;$('#bar').style.width='100%';$('#clock').textContent='✓';$('#stage').classList.remove('is-paused','is-big');$('#big').innerHTML='';
   const cur=run.steps[run.i],nx=run.steps.findIndex((x,j)=>j>run.i&&x.st==='todo');
-  if(STEP[cur.id].kind!=='big')$('#map').innerHTML=teeth(null);
+  $('#map').innerHTML=teeth(null);
   if(nx<0)return finishRoutine();
-  const n=run.steps[nx];
+  const n=run.steps[nx],nd=STEP[n.id];
   $('#zname').textContent=cur.st==='done'?`${T(cur.id).name} 끝!`:`${T(cur.id).name} 건너뜀`;
-  $('#dsvg').innerHTML='';run.akey='';
-  $('#ztip').innerHTML=cur.id==='rinse'&&cur.st==='done'?`뱉어 주세요. <b>${hm(D.rinseUntil)}까지</b> 먹고 마시지 않기.`:'준비되면 다음 단계를 눌러 주세요.';
+  $('#ztip').innerHTML=cur.id==='rinse'&&cur.st==='done'?`뱉어 주세요. <b>${hm(D.rinseUntil)}까지</b> 먹고 마시지 않기.`:`아래는 다음 단계 미리 보기예요.${n.id==='ebrush'?' 칫솔 전원을 켜면서 시작을 누르면 30초 진동과 맞아요.':''}`;
+  /* 다음 단계 미리 보기 */
+  run.akey='';
+  $('#dsvg').innerHTML=nd.kind==='big'?nd.big():anim(nd.kind==='gap'?nd.anim():n.id==='ebrush'?'ebrush':'roll');calm($('#dsvg'));
   $('#between').hidden=false;
-  $('#between').innerHTML=`<h3>다음은 ${T(n.id).name} · ${n.id==='tongue'?'8회':dur(stepSecs(n.id))}</h3>${n.id==='ebrush'?'<div class="small">칫솔 전원을 켜면서 시작을 누르면 30초 진동과 앱 알림이 맞아요.</div>':''}
-    <div class="ctrls"><button class="btn main" data-b="next">${T(n.id).name} 시작</button><button class="btn" data-b="skipnext">이것도 건너뛰기</button><button class="btn ghost" data-b="end">여기서 끝내기</button></div>`;
+  $('#between').innerHTML=`<button class="btn main nextgo" data-b="next">▶ 다음: ${T(n.id).name} · ${n.id==='tongue'?'8회':dur(stepSecs(n.id))}</button>
+    <div class="blinks"><button class="lnk" data-b="skipnext">이것도 건너뛰기</button>·<button class="lnk" data-b="end">여기서 끝내기</button></div>`;
   $('#between').dataset.nx=nx;$('#between').querySelector('.btn').focus();
 }
 function finishRoutine(){
@@ -925,23 +953,30 @@ function finishRoutine(){
   if(laterOn)D.rinseAt=end+30*60e3;
   save();
   $('#ctrls').hidden=true;$('#between').hidden=false;$('#zname').textContent=done.length?'루틴 완료!':'기록할 단계가 없어요';
-  $('#dsvg').innerHTML='';$('#ztip').innerHTML=done.length?'오늘 기록에 자동으로 남겼어요.':'';
+  $('#dsvg').innerHTML='';$('#big').innerHTML='';$('#stage').classList.remove('is-big','is-paused');$('#clock').textContent='✓';$('#map').innerHTML=teeth(null);$('#ztip').innerHTML=done.length?'오늘 기록에 자동으로 남겼어요.':'';
   $('#between').innerHTML=`<h3>${SLOTS[run.slot]} 루틴 결과</h3><ul>${run.steps.map(s=>`<li>${s.st==='done'?'✓':'–'} ${T(s.id).name}${s.st==='done'?` · ${dur(s.secs)}`:' · 건너뜀'}</li>`).join('')}</ul>
     ${laterOn?`<div class="small"><b>가글은 ${hm(D.rinseAt)}부터</b> — 오늘 탭에 알려드릴게요.</div>`:''}
     ${D.rinseUntil>Date.now()?`<div class="small"><b>${hm(D.rinseUntil)}까지</b> 먹고 마시지 않기</div>`:''}<div class="ctrls"><button class="btn main" data-b="home">처음으로</button></div>`;
   renderStrip();renderCal();
   if(done.length)toast(!wasDeep&&isDeep(k)?'오늘의 정성 양치 완료! ✦':`${SLOTS[run.slot]} 루틴 기록 완료`);
 }
-function home(){keepAwake(false);if(run)cancelAnimationFrame(run.raf);run=null;pick=null;todayList=null;$('#runner').hidden=true;$('#planner').hidden=false;$('#editP').hidden=$('#otherP').hidden=true;renderPlanner();renderStrip()}
+function home(){keepAwake(false);document.body.classList.remove('running');if(run)cancelAnimationFrame(run.raf);run=null;if(history.state&&history.state.run)history.back();pick=null;todayList=null;$('#runner').hidden=true;$('#planner').hidden=false;$('#editP').hidden=$('#otherP').hidden=true;renderPlanner();renderStrip()}
 function togglePause(){if(!run||run.phase!=='go')return;
-  if(run.paused){run.paused=false;run.t0=now();$('#pause').textContent='멈춤';$('#stage').classList.remove('is-paused');tick()}
-  else{run.acc=el();run.paused=true;cancelAnimationFrame(run.raf);$('#pause').textContent='이어서';$('#stage').classList.add('is-paused')}}
+  if(run.paused){run.paused=false;run.t0=now();$('#pause').textContent='⏸';$('#stage').classList.remove('is-paused');tick()}
+  else{run.acc=el();run.paused=true;cancelAnimationFrame(run.raf);$('#pause').textContent='▶';$('#stage').classList.add('is-paused')}}
 $('#go').onclick=()=>{const g=suggestion();if(g.run.length)startRoutine(g.run,g.s,g.later)};
 $('#pause').onclick=togglePause;$('#stage').onclick=togglePause;
-$('#nseg').onclick=()=>{if(!run||run.phase!=='go')return;const e=el();run.acc=(Math.floor(e/run.per+1e-6)+1)*run.per;run.t0=now();if(run.paused){run.paused=false;$('#pause').textContent='멈춤';$('#stage').classList.remove('is-paused')}cancelAnimationFrame(run.raf);tick()};
+$('#nseg').onclick=()=>{if(!run||run.phase!=='go')return;const e=el();run.acc=(Math.floor(e/run.per+1e-6)+1)*run.per;run.t0=now();if(run.paused){run.paused=false;$('#pause').textContent='⏸';$('#stage').classList.remove('is-paused')}cancelAnimationFrame(run.raf);tick()};
 $('#unfit').onclick=()=>{if(!run||run.phase!=='go')return;const g=run.segs[run.seg];if(g&&!D.unfit.includes(g.id)){D.unfit.push(g.id);save();toast(`${g.name}: 다음부터 치실로`)}$('#nseg').click()};
 $('#sskip').onclick=()=>{if(!run||run.phase!=='go')return;run.steps[run.i].st='skip';between()};
-$('#stop').onclick=()=>{if(!run)return;cancelAnimationFrame(run.raf);const s=run.steps[run.i];if(run.phase==='go'&&s.st==='todo'&&el()>20){s.st='done';s.secs=el()}run.steps.forEach(x=>{if(x.st==='todo')x.st='skip'});finishRoutine()};
+function stopRun(){if(!run)return;cancelAnimationFrame(run.raf);const s=run.steps[run.i];if(run.phase==='go'&&s.st==='todo'&&el()>20){s.st='done';s.secs=el()}run.steps.forEach(x=>{if(x.st==='todo')x.st='skip'});finishRoutine()}
+function askStop(){if(!run)return true;if(run.phase==='end'){home();return true}
+  const wasPaused=run.paused;if(run.phase==='go'&&!wasPaused)togglePause();
+  if(confirm('양치를 그만할까요?\n지금까지 한 단계는 기록돼요.')){stopRun();return true}
+  if(run.phase==='go'&&!wasPaused)togglePause();return false}
+$('#stop').onclick=askStop;
+/* 안드로이드 뒤로 가기 = 그만하기 확인 */
+addEventListener('popstate',()=>{if(!run)return;if(run.phase==='end'){home();return}if(!askStop())history.pushState({run:1},'')});
 $('#between').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const a=b.dataset.b,nx=+$('#between').dataset.nx;
   if(a==='next')startStep(nx);
   else if(a==='skipnext'){run.steps[nx].st='skip';run.i=nx;between()}
@@ -1126,7 +1161,7 @@ $('#instExt').onclick=openExt;$('#instExt2').onclick=openExt;$('#instLater').onc
 $('#qrImg').innerHTML=qrSvg(APPURL+'?from=qr',5);
 $('#qrShare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'오늘의 양치',text:'2분 양치 안내 앱',url:APPURL+'?from=qr'});return}await navigator.clipboard.writeText(APPURL+'?from=qr');toast('링크를 복사했어요')}catch(e){}};
 instRender();
-const APP_VER='1.3.1',APP_DATE='2026.12.06';
+const APP_VER='1.4.0',APP_DATE='2026.12.06';
 $('#appfoot').innerHTML=`<b>오늘의 양치</b> v${APP_VER} · ${APP_DATE} 업데이트 · ${isStand?'앱으로 실행 중':'웹에서 실행 중'}<br>국내외 치과 가이드라인 참고 · 의학적 진단을 대신하지 않아요`;
 if(FROMQR&&!isStand)openInst();else if(!D.onboarded)openOnb();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
