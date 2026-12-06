@@ -161,6 +161,7 @@ svg.fy{transform:scaleY(-1)}svg.fx{transform:scaleX(-1)}svg.fx.fy{transform:scal
 .isteps{margin:0 0 14px;padding-left:24px;display:grid;gap:8px;font-size:17px}.isteps b{color:var(--mintd)}
 .qrbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}#qrImg svg{width:200px;height:200px;display:block;border-radius:14px;border:1px solid var(--line)}
 .ihead{display:flex;gap:14px;align-items:center}.ihead img{border-radius:16px;flex:none}
+.appfoot{text-align:center;color:var(--mute);font-size:13px;line-height:1.7;padding:28px 16px calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:24px}.appfoot b{color:var(--ink);font-weight:700}
 .sset{margin:0 0 40px}.sset>h2{margin-bottom:6px}.sset>p{margin:0 0 16px}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .slotc{border:2px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:10px;align-content:start}
@@ -361,6 +362,7 @@ th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vert
     <textarea id="io" placeholder="백업 내용을 여기에 붙여넣기" style="margin-top:10px"></textarea></div>
 </section>
 </main>
+<footer class="appfoot" id="appfoot"></footer>
 
 <div class="sheet" id="instSheet" role="dialog" aria-modal="true" aria-labelledby="ititle"><div class="panel">
   <div class="ihead"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2 id="ititle">홈 화면에 추가하기</h2><div class="small muted">한 번 추가하면 앱처럼 바로 열려요</div></div></div>
@@ -1112,6 +1114,8 @@ $('#instExt').onclick=openExt;$('#instExt2').onclick=openExt;$('#instLater').onc
 $('#qrImg').innerHTML=qrSvg(APPURL+'?from=qr',5);
 $('#qrShare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'오늘의 양치',text:'2분 양치 안내 앱',url:APPURL+'?from=qr'});return}await navigator.clipboard.writeText(APPURL+'?from=qr');toast('링크를 복사했어요')}catch(e){}};
 instRender();
+const APP_VER='1.3.0',APP_DATE='2026.12.06';
+$('#appfoot').innerHTML=`<b>오늘의 양치</b> v${APP_VER} · ${APP_DATE} 업데이트 · ${isStand?'앱으로 실행 중':'웹에서 실행 중'}<br>국내외 치과 가이드라인 참고 · 의학적 진단을 대신하지 않아요`;
 if(FROMQR&&!isStand)openInst();else if(!D.onboarded)openOnb();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
