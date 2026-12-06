@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오늘의 양치</title>
+<meta name="description" content="2분 양치 구역 안내, 하루 한 번 치간 청소, 달력 기록">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#2ec4a6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오늘의 양치">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -147,6 +156,8 @@ svg.fy{transform:scaleY(-1)}svg.fx{transform:scaleX(-1)}svg.fx.fy{transform:scal
 .tag.deep{background:var(--coral);color:#3a0a05}
 .tool details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--mintd)}
 .warn{font-size:14px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px;margin-top:6px}.warn b{color:var(--coral)}
+.instbar{display:flex;align-items:center;gap:10px;background:var(--soft);border:2px dashed var(--mint);border-radius:16px;padding:8px 8px 8px 14px;margin:0 0 16px}
+.instbar span{flex:1;font-size:15px;font-weight:500}.instbar .btn.main{font-size:16px;padding:10px 18px}
 .sset{margin:0 0 40px}.sset>h2{margin-bottom:6px}.sset>p{margin:0 0 16px}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .slotc{border:2px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:10px;align-content:start}
@@ -208,6 +219,7 @@ th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vert
 
 <main class="wrap">
 <section class="view" id="v-today">
+  <div class="instbar" id="instBar" hidden><span>홈 화면에 추가하면 앱처럼 바로 열려요</span><button class="btn main" id="instBar1">설치</button><button class="chip" id="instBarX" aria-label="설치 안내 닫기">✕</button></div>
   <div class="today-strip" id="strip"></div>
 
   <div id="planner" class="plan">
@@ -333,6 +345,8 @@ th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vert
 </section>
 
 <section class="view" id="v-settings">
+  <div class="sset" id="instSet"><h2>휴대폰에 앱으로 설치</h2><p class="muted" id="instMsg"></p>
+    <div class="ctrls"><button class="btn main" id="instBtn" hidden>앱 설치</button><button class="btn" id="instExt" hidden>기본 브라우저로 열기</button></div></div>
   <div class="sset"><h2>내가 가진 도구</h2><p class="muted">가진 도구만 시간대별 설정에 나와요.</p><div class="tiles" id="setOwned"></div></div>
   <div class="sset"><h2>시간대별 도구</h2><p class="muted">집에서 하는 아침·저녁은 도구를 넉넉히, 직장·학교에서 하는 점심은 간단하게. ‘쓸 수 있는 도구’ 중에서 ‘기본 루틴’을 골라요.</p><div class="slots" id="setSlots"></div></div>
   <div class="sset"><h2>양치 방식</h2><div class="opts" id="setBrush"></div></div>
@@ -995,6 +1009,32 @@ $('#hdate').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:
 setInterval(()=>{renderStrip();if(!run)renderPlanner()},60e3);
 renderAll();route();
 if(!D.onboarded)openOnb();
+
+/* ---------- 앱 설치 (PWA) ---------- */
+const UA=navigator.userAgent,isStand=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),isKakao=/KAKAOTALK/i.test(UA),inApp=isKakao||/NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(UA);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let bip=null;
+function instRender(){
+  if(isStand){$('#instSet').hidden=true;$('#instBar').hidden=true;return}
+  const msg=inApp?(isKakao?'카카오톡 안에서는 설치가 안 돼요. 아래 버튼으로 기본 브라우저에서 연 뒤 설치하세요.':`앱 안의 브라우저에서는 설치가 안 돼요. 메뉴에서 ‘다른 브라우저로 열기’를 눌러 ${isIOS?'Safari':'Chrome'}에서 열어 주세요.`)
+    :isIOS?'공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’ → ‘추가’를 누르세요. Safari는 화면 아래, Chrome은 주소창 오른쪽에 공유 버튼이 있어요.'
+    :bip?'버튼을 누르면 홈 화면에 앱으로 설치돼요. 설치하면 인터넷이 없어도 열려요.'
+    :'Chrome은 오른쪽 위 메뉴(⋮) → ‘홈 화면에 추가’ 또는 ‘앱 설치’. 삼성 인터넷은 아래 메뉴(≡) → ‘현재 페이지 추가’ → ‘홈 화면’.';
+  $('#instMsg').textContent=msg;$('#instBtn').hidden=!bip;$('#instExt').hidden=!isKakao;
+  $('#instBar').hidden=lsGet('yangchi.instx')==='1';
+}
+async function doInstall(){
+  if(!bip){location.hash='#settings';setTimeout(()=>$('#instSet').scrollIntoView({block:'start'}),60);return}
+  bip.prompt();await bip.userChoice.catch(()=>{});bip=null;instRender();
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;instRender()});
+addEventListener('appinstalled',()=>{bip=null;lsSet('yangchi.instx','1');instRender()});
+$('#instBtn').onclick=doInstall;$('#instBar1').onclick=doInstall;
+$('#instBarX').onclick=()=>{lsSet('yangchi.instx','1');instRender()};
+$('#instExt').onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0])};
+instRender();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
