@@ -108,33 +108,32 @@ select,input[type=date]{min-height:44px;border-radius:12px;border:2px solid var(
 .bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--coral));transition:width .25s linear}
 .between{background:var(--soft);border-radius:22px;padding:20px;display:grid;gap:12px;border:2px solid var(--mint)}
 .between ul{margin:0;padding-left:20px}
-/* 양치 중: 한 화면 모드 */
+/* 양치 중: 군더더기 숨기고, 타이머는 위에 고정, 아래로 스크롤 */
 body.running header,body.running .appfoot,body.running #v-today>:not(#runner){display:none!important}
-body.running section.view{padding:0}
-#runner{display:flex;flex-direction:column;gap:10px;height:100vh;height:100dvh;max-width:620px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom))}
+body.running section.view{padding:0 0 24px}
+#runner{display:flex;flex-direction:column;gap:12px;max-width:620px;margin:0 auto;padding-bottom:env(safe-area-inset-bottom)}
 #runner[hidden]{display:none}
-.rtop{display:grid;gap:6px}
+.rtop{display:grid;gap:6px;position:sticky;top:0;z-index:3;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 8px;box-shadow:0 10px 12px -12px rgba(0,0,0,.25)}
 .rrow{display:flex;align-items:center;gap:6px}
 .rrow .stepper{flex:1;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.rrow .stepper li{white-space:nowrap;font-size:12.5px;padding:3px 10px}
+.rrow .stepper li{white-space:nowrap;font-size:13px;padding:3px 10px}
 .ib{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;display:grid;place-items:center;padding:0}
 .rclock{display:flex;align-items:center;gap:18px}
 .rclock .clock{font-size:clamp(52px,15vw,72px)}
-.rinfo{min-width:0}.rinfo .sname{font-size:13px}.rinfo .zone-now{font-size:clamp(18px,5vw,24px);margin:2px 0 0;line-height:1.2}
+.rinfo{min-width:0}.rinfo .sname{font-size:14px}.rinfo .zone-now{font-size:clamp(20px,5.4vw,26px);margin:2px 0 0;line-height:1.25}
 .rtop .bar{margin:2px 0 0;height:8px}
-.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stage{display:flex;flex-direction:column;gap:12px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rmid{display:contents}
-.rmid .mirror{flex:0 1 auto;min-height:0;display:flex;justify-content:center;border-radius:28px;padding:6px 4px;max-width:none;cursor:inherit}
-.rmid .mirror svg{width:100%;height:auto;max-height:100%;max-width:100%}
-.rmid .tip{flex:none;font-size:16px;line-height:1.5;text-align:center;padding:0 4px}
-.stage.is-big .mirror{display:none}.stage.is-big .tip{text-align:left}
-.ranim{flex:1 1 0;min-height:150px;display:flex;justify-content:center}
-.ranim .dsvg,.ranim .rbig{height:100%;display:flex;justify-content:center;border-radius:14px;overflow:hidden}
+.rmid .mirror{border-radius:28px;padding:4px;max-width:none;cursor:inherit}
+.rmid .mirror svg{width:100%;height:auto;max-height:none}
+.rmid .tip{font-size:clamp(19px,5.2vw,22px);line-height:1.5;font-weight:500;text-align:center;padding:0 4px}
+.stage.is-big .mirror{display:none}
+.ranim .dsvg,.ranim .rbig{border-radius:16px;overflow:hidden}
 .ranim .dsvg:empty,.ranim .rbig:empty{display:none}
-.ranim svg{width:auto!important;height:100%!important;max-width:100%!important;max-height:none!important}
-.stage .paused{position:absolute;inset:0;display:none;place-items:center;font-family:Jua,sans-serif;font-size:30px;background:color-mix(in srgb,var(--bg) 65%,transparent);border-radius:18px;z-index:2}
+.ranim svg{display:block;width:100%!important;height:auto!important}
+.stage .paused{position:absolute;inset:0;display:none;place-items:start center;padding-top:30vh;font-family:Jua,sans-serif;font-size:30px;background:color-mix(in srgb,var(--bg) 65%,transparent);border-radius:18px;z-index:2}
 .stage.is-paused .paused{display:grid}
-#runner>.ctrls{flex:none}#runner>.ctrls .btn{flex:1}
+#runner>.ctrls .btn{flex:1}
 #runner .between{padding:14px;gap:8px}
 .nextgo{width:100%;font-size:19px}
 .blinks{display:flex;justify-content:center;gap:6px;color:var(--mute)}
@@ -193,6 +192,13 @@ svg.fy{transform:scaleY(-1)}svg.fx{transform:scaleX(-1)}svg.fx.fy{transform:scal
 .qrbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}#qrImg svg{width:200px;height:200px;display:block;border-radius:14px;border:1px solid var(--line)}
 .ihead{display:flex;gap:14px;align-items:center}.ihead img{border-radius:16px;flex:none}
 .appfoot{text-align:center;color:var(--mute);font-size:13px;line-height:1.7;padding:28px 16px calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:24px}.appfoot b{color:var(--ink);font-weight:700}
+.tpick{display:grid;gap:10px;margin:6px 0 4px}
+.trow{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;align-items:center}.trow>div{display:flex;flex-wrap:wrap;gap:8px}.trow>span{width:2.4em;flex:none;font-size:14px;color:var(--mute);font-weight:700}
+.tchip{display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:4px 12px 4px 4px;min-height:50px;font-size:15px;text-align:left}
+.tchip svg{width:46px;height:32px;flex:none}.tchip b{font-weight:500;line-height:1.25}.tchip small{display:block;font-size:12px;color:var(--mute)}
+.tchip[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#04332a}.tchip[aria-pressed=true] b{font-weight:700}.tchip[aria-pressed=true] small{color:#04332a}
+.logsec{margin-top:36px}.lday{border-bottom:2px solid var(--line);padding:12px 0 4px}.lday h3{font-size:18px;margin-bottom:2px}
+.delb{color:var(--coral);flex:none}
 .sset{margin:0 0 40px}.sset>h2{margin-bottom:6px}.sset>p{margin:0 0 16px}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .slotc{border:2px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:10px;align-content:start}
@@ -260,24 +266,19 @@ th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vert
   <div id="planner" class="plan">
     <div class="sug">
       <div><div class="muted" id="sugWhen"></div><h2 id="sugTitle"></h2></div>
-      <div class="ficons" id="ficons"></div>
+      <div class="tpick" id="ficons"></div>
       <div class="small muted" id="sugNote"></div>
       <div class="ctrls">
         <button class="btn main" id="go">시작</button>
-        <button class="btn ghost" id="editT" aria-expanded="false">오늘만 바꾸기</button>
         <button class="btn ghost" id="otherT" aria-expanded="false">다른 시간대</button>
       </div>
       <div id="otherP" hidden><div class="chips" id="slotChips"></div></div>
-      <div id="editP" hidden>
-        <div class="small muted" style="margin-bottom:8px">이 시간대에 쓸 수 있는 도구예요. 바꾼 내용은 이번 한 번만 적용돼요.</div>
-        <div class="tiles" id="editTiles"></div>
-      </div>
     </div>
     <div class="side-col">
       <div id="rinseCard"></div>
       <div id="careDue"></div>
       <div class="hint" id="hint"></div>
-      <div><button class="btn ghost" id="quick">기록만 하기</button></div>
+      <div class="ctrls"><button class="btn ghost" id="quick">기록만 하기</button><button class="btn ghost" id="seeLog">기록 보기</button></div>
     </div>
   </div>
 
@@ -290,7 +291,7 @@ th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vert
     </div>
     <div class="between" id="between" hidden></div>
     <div class="stage" id="stage" aria-label="눌러서 멈춤 또는 이어서">
-      <div class="rmid"><div class="mirror"><svg id="map" viewBox="0 24 300 322" role="img" aria-label="거울로 본 치아 지도"></svg></div><div class="tip" id="ztip"></div></div>
+      <div class="rmid"><div class="mirror"><svg id="map" viewBox="0 52 300 266" role="img" aria-label="거울로 본 치아 지도"></svg></div><div class="tip" id="ztip"></div></div>
       <div class="ranim"><div class="dsvg" id="dsvg"></div><div class="rbig" id="big"></div></div>
       <div class="paused">멈춤 · 눌러서 이어서</div>
     </div>
@@ -329,6 +330,7 @@ th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vert
       <div class="legend"><span>● 채운 점 = 아침·점심·저녁 양치</span><span style="color:var(--coral)">▁ 산호색 밑줄 = 치간 청소한 날</span></div></div>
     <div class="detail" id="detail"></div>
   </div>
+  <div class="logsec" id="logSec"><h2>기록 보기</h2><p class="muted" style="margin:6px 0 4px">최근 기록부터 보여요. 잘못 남은 기록은 ‘삭제’로 지울 수 있어요.</p><div id="logList"></div><button class="btn ghost" id="logClear" style="margin-top:14px">모든 기록 지우기</button></div>
   <div style="margin-top:36px"><h2>관리 일정</h2>
     <p class="muted" style="margin:6px 0 0">교체하거나 다녀온 날을 적어 두면 다음 날짜를 계산해 오늘 탭에 미리 알려줘요. 웹앱이라 푸시 알림은 없고, 앱을 열었을 때 보여요.</p>
     <div class="care" id="care"></div></div>
@@ -425,7 +427,11 @@ const mmss=s=>{const c=Math.max(0,Math.ceil(s));return Math.floor(c/60)+':'+pad(
 const dur=s=>{s=Math.round(s);return s>=60?`${Math.floor(s/60)}분${s%60?' '+s%60+'초':''}`:`${s}초`};
 const SLOTS={am:'아침',noon:'점심',pm:'저녁'};
 const DEEP=['floss','ypick','ibrush','water'];
-const ORDER=['floss','ypick','ibrush','water','brush','ebrush','tongue','rinse'];
+const ORDER=['floss','ypick','ibrush','water','brush','ebrush','tongue','tbrush','rinse'];
+/* 같은 묶음에서는 하나만: 치간 · 칫솔 · 혀 · 가글 */
+const GROUPS=[['floss','ypick','ibrush','water'],['brush','ebrush'],['tongue','tbrush'],['rinse']];
+const groupOf=id=>GROUPS.find(g=>g.includes(id))||[id];
+const pickOne=(list,id)=>list.includes(id)?list.filter(x=>x!==id):[...list.filter(x=>!groupOf(id).includes(x)),id];
 const SIZES=['SSS','SS','S','M','L'];
 const sortR=l=>ORDER.filter(x=>l.includes(x));
 let uid=0;
@@ -653,17 +659,18 @@ const TOOLS=[
   steps:['10~15mL(라벨 기준)를 입에 머금어요.','30초 정도 입 안 구석구석 굴린 뒤 뱉어요. 삼키지 않기.','이후 30분은 먹고 마시지 않기.','칫솔질 직후보다 30분 뒤나 점심 후 등 다른 때가 좋아요(NHS).'],
   warn:'<b>주의</b> 칫솔질·치간 청소를 대신하지 못해요(식약처). 6세 미만 사용 X. 처방 가글(클로르헥시딘)은 치약 성분과 만나면 효과가 떨어질 수 있어 양치 30분 뒤에.'}
 ];
-const TR=id=>TOOLS.find(t=>t.id===id)||{name:id};
-const TB={id:'tongue',name:'혀 닦기 (칫솔)',icon:`<path d="M40 30 Q40 96 80 96 Q120 96 120 30Z" fill="var(--tongue)"/><path d="M80 34V84" stroke="var(--gum2)" stroke-width="2" opacity=".6"/><g transform="rotate(8 80 60)"><rect x="62" y="40" width="36" height="16" rx="5" fill="var(--mintd)"/><rect x="74" y="54" width="12" height="58" rx="6" fill="var(--mint)"/></g>`};
-const T=id=>id==='tongue'&&!D.tools.includes('tongue')?TB:TR(id);
+const TR=id=>TOOLS.find(t=>t.id===id)||(id==='tbrush'?TB:{name:id});
+const TB={id:'tbrush',name:'칫솔로 혀 닦기',icon:`<path d="M40 30 Q40 96 80 96 Q120 96 120 30Z" fill="var(--tongue)"/><path d="M80 34V84" stroke="var(--gum2)" stroke-width="2" opacity=".6"/><g transform="rotate(8 80 60)"><rect x="62" y="40" width="36" height="16" rx="5" fill="var(--mintd)"/><rect x="74" y="54" width="12" height="58" rx="6" fill="var(--mint)"/></g>`};
+const T=id=>TR(id);
 
 /* ---------- 저장 ---------- */
 const DEF={tools:['brush','floss','tongue'],log:{},onboarded:false,
-  slots:{am:{avail:['brush','tongue'],routine:['brush','tongue']},noon:{avail:['brush','ypick','rinse'],routine:['brush']},pm:{avail:['floss','brush','tongue','rinse'],routine:['floss','brush','tongue']}},
+  slots:{am:{avail:['brush','tongue','tbrush'],routine:['brush','tongue']},noon:{avail:['brush','ypick','rinse'],routine:['brush']},pm:{avail:['floss','brush','tongue','tbrush','rinse'],routine:['floss','brush','tongue']}},
   bounds:{noon:11,pm:16},unfit:[],rinseUntil:0,rinseAt:0,care:{},
   set:{len:120,split:12,sound:1,pace:5,rinse:30,ibF:'SSS',ibB:'S',checkup:6}};
 let D=structuredClone(DEF);
 try{const r=JSON.parse(localStorage.getItem('yangchi.v1'));if(r&&r.log){D={...D,...r,set:{...D.set,...(r.set||{})},slots:{...D.slots,...(r.slots||{})},care:{...(r.care||{})},bounds:{...D.bounds,...(r.bounds||{})}};delete D.routine}}catch(e){}
+if(!D.v2){for(const c of Object.values(D.slots)){if(c.avail.includes('tongue')&&!c.avail.includes('tbrush'))c.avail=[...c.avail,'tbrush'];if(!D.tools.includes('tongue')&&c.routine.includes('tongue'))c.routine=c.routine.map(x=>x==='tongue'?'tbrush':x)}D.v2=1}
 const save=()=>{try{localStorage.setItem('yangchi.v1',JSON.stringify(D))}catch(e){}};
 const dayEntries=k=>D.log[k]||[];
 const isDeep=k=>dayEntries(k).some(e=>e.tools.some(t=>DEEP.includes(t)));
@@ -671,12 +678,12 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 const slotNow=()=>{const h=new Date().getHours();return h<D.bounds.noon?'am':h<D.bounds.pm?'noon':'pm'};
 const calm=root=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)root.querySelectorAll('svg').forEach(s=>s.pauseAnimations&&s.pauseAnimations())};
 const isBrush=id=>id==='brush'||id==='ebrush';
-const hasT=x=>D.tools.includes(x)||(x==='tongue'&&D.tools.some(isBrush));
-const myTools=()=>sortR(D.tools.includes('tongue')||!hasT('tongue')?D.tools:[...D.tools,'tongue']);
+const hasT=x=>x==='tbrush'?D.tools.some(isBrush):D.tools.includes(x);
+const myTools=()=>sortR(hasT('tbrush')?[...D.tools,'tbrush']:D.tools);
 const av=s=>sortR(D.slots[s].avail.filter(hasT));
 
 /* ---------- 치아 지도 ---------- */
-const CX=150,UY=172,LY=198,RX=96,RY=118,SPAN=92*Math.PI/180;
+const CX=150,UY=172,LY=198,RX=96,RY=90,SPAN=92*Math.PI/180;
 const pt=(arch,t,off)=>{const a=t*SPAN,x=CX+(RX+off)*Math.sin(a),dy=(RY+off)*Math.cos(a);return[x,arch==='u'?UY-dy:LY+dy]};
 const ZONES=[];
 for(const arch of ['u','l'])for(const surf of ['o','i'])for(const side of (surf==='o'?['R','F','L']:['L','F','R']))
@@ -690,12 +697,12 @@ const WGAPS=[];for(const a of ['u','l']){const ks=[...Array(13)].map((_,i)=>6-i)
 function teeth(hz){
   let g='';
   for(const arch of ['u','l'])for(let k=0;k<7;k++)for(const sg of [1,-1]){
-    const t=sg*(k+.5)/7,[x,y]=pt(arch,t,0),w=k<3?9.5:k<5?11:13.5,h=k<3?8:12,ang=t*92*(arch==='u'?1:-1);
+    const t=sg*(k+.5)/7,[x,y]=pt(arch,t,0),w=k<3?9.5:k<5?10.5:12,h=k<3?8:11,ang=t*92*(arch==='u'?1:-1);
     const on=hz&&hz.arch===arch&&t>=zr(hz)[0]&&t<=zr(hz)[1];
     g+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${w}" ry="${h}" transform="rotate(${ang.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${on?(hz.surf==='c'?'var(--coral)':'var(--mint)'):'var(--tooth)'}" stroke="var(--toothl)" stroke-width="1.5"/>`;
   }
-  return `<path d="M40 172 Q150 -20 260 172" fill="none" stroke="var(--gum)" stroke-width="34" stroke-linecap="round" opacity=".55"/><path d="M40 198 Q150 390 260 198" fill="none" stroke="var(--gum)" stroke-width="34" stroke-linecap="round" opacity=".55"/>${g}
-   <text x="150" y="134" text-anchor="middle" class="side">윗니</text><text x="150" y="246" text-anchor="middle" class="side">아랫니</text><text x="292" y="190" text-anchor="end" class="side">내 오른쪽</text><text x="8" y="190" class="side">내 왼쪽</text>`;
+  return `<path d="M40 172 Q150 24 260 172" fill="none" stroke="var(--gum)" stroke-width="34" stroke-linecap="round" opacity=".55"/><path d="M40 198 Q150 346 260 198" fill="none" stroke="var(--gum)" stroke-width="34" stroke-linecap="round" opacity=".55"/>${g}
+   <text x="150" y="142" text-anchor="middle" class="side">윗니</text><text x="150" y="238" text-anchor="middle" class="side">아랫니</text><text x="292" y="190" text-anchor="end" class="side">내 오른쪽</text><text x="8" y="190" class="side">내 왼쪽</text>`;
 }
 function mapZone(z){
   let hl='';
@@ -724,7 +731,8 @@ const STEP={
  water:{name:'구강세정기',segs:()=>WGAPS,per:()=>1.2,kind:'gap',anim:()=>'water',tip:g=>g.surf==='o'?'바깥쪽 잇몸선 따라 90°, 틈마다 잠깐 멈춤.':'이제 안쪽(혀 쪽) 잇몸선을 따라가요.'},
  brush:{name:'칫솔질',segs:()=>brushSegs('brush'),per:()=>brushLen('brush')/brushSegs('brush').length,kind:'zone'},
  ebrush:{name:'전동 칫솔',segs:()=>QUADS,per:()=>30,kind:'zone'},
- tongue:{name:'혀 닦기',segs:()=>{const b=!D.tools.includes('tongue');return [...Array(8)].map((_,i)=>({name:`${i+1}번째 ${b?'쓸기':'긁기'}`}))},per:()=>D.tools.includes('tongue')?1.8:2.2,kind:'big',big:()=>anim(D.tools.includes('tongue')?'tongue':'tbrush'),tip:()=>D.tools.includes('tongue')?'혀 안쪽에서 앞으로 가볍게. 한 번 긁을 때마다 헹궈도 좋아요.':'칫솔모를 혀 안쪽에 눕혀 대고 앞으로 가볍게 쓸어내요. 문지르지 말고 한 방향으로.'},
+ tongue:{name:'혀 닦기',segs:()=>[...Array(8)].map((_,i)=>({name:`${i+1}번째 긁기`})),per:()=>1.8,kind:'big',big:()=>anim('tongue'),tip:()=>'혀 안쪽에서 앞으로 가볍게. 한 번 긁을 때마다 헹궈도 좋아요.'},
+ tbrush:{name:'칫솔로 혀 닦기',segs:()=>[...Array(8)].map((_,i)=>({name:`${i+1}번째 쓸기`})),per:()=>2.2,kind:'big',big:()=>anim('tbrush'),tip:()=>'칫솔모를 혀 안쪽에 눕혀 대고 앞으로 가볍게 쓸어내요. 문지르지 말고 한 방향으로.'},
  rinse:{name:'가글',segs:()=>[{name:'입 안 구석구석 굴리기'}],per:()=>D.set.rinse,kind:'big',big:hourglass,tip:()=>'10~15mL를 머금고 굴린 뒤 뱉어요. 삼키지 않기.'}
 };
 const SURF={o:'바깥 면',i:'안쪽 면',c:'씹는 면'};
@@ -750,6 +758,7 @@ let pick=null,todayList=null;
 const curSlot=()=>pick||slotNow();
 function suggestion(){
   const s=curSlot(),A=av(s);let list=sortR(todayList||D.slots[s].routine.filter(x=>A.includes(x)));let note=[];
+  list=list.filter((x,i)=>!list.slice(0,i).some(y=>groupOf(y).includes(x)));
   const k=keyOf(new Date());
   if(!todayList&&s==='pm'&&!isDeep(k)&&!list.some(x=>DEEP.includes(x))){const add=A.find(x=>DEEP.includes(x));if(add){list=sortR([...list,add]);note.push(`오늘 아직 치간 청소 전이라 ${T(add).name}을 넣었어요.`)}}
   const later=list.includes('rinse')&&list.some(isBrush);
@@ -761,21 +770,20 @@ function renderPlanner(){
   const g=suggestion(),done=dayEntries(keyOf(new Date())).some(e=>e.slot===g.s);
   $('#sugWhen').textContent=`${pick?'직접 고른 시간대':'지금은 '+SLOTS[g.s]} · ${hm(Date.now())}`;
   $('#sugTitle').textContent=done?`${SLOTS[g.s]} 양치는 이미 했어요`:`${SLOTS[g.s]} 루틴`;
-  $('#ficons').innerHTML=g.list.length?g.list.map((id,i)=>`${i?'<span class="arr">→</span>':''}<div class="fi ${g.later&&id==='rinse'?'later':''}">${iconSvg(id)}<b>${T(id).name}</b><small>${g.later&&id==='rinse'?'30분 뒤':id==='tongue'?'8회':dur(stepSecs(id))}</small></div>`).join('')
-    :'<span class="muted">이 시간대 루틴이 비어 있어요. ‘오늘만 바꾸기’나 설정에서 골라 주세요.</span>';
+  const AV=av(g.s),GL={0:'치간',1:'칫솔',2:'혀',3:'가글'};
+  $('#ficons').innerHTML=AV.length?GROUPS.map((gr,gi)=>{const ids=sortR(gr.filter(x=>AV.includes(x)));if(!ids.length)return '';
+    return `<div class="trow"><span>${GL[gi]}</span><div>${ids.map(id=>`<button class="tchip" data-id="${id}" aria-pressed="${g.list.includes(id)}">${iconSvg(id)}<b>${T(id).name}<small>${g.later&&id==='rinse'?'30분 뒤':(id==='tongue'||id==='tbrush')?'8회':dur(stepSecs(id))}</small></b></button>`).join('')}</div></div>`}).join('')
+    +(g.list.length?`<div class="small muted">순서: ${g.list.map(id=>T(id).name).join(' → ')}</div>`:'<div class="small muted">할 도구를 눌러 골라 주세요.</div>')
+    :'<span class="muted">설정에서 이 시간대에 쓸 도구를 골라 주세요.</span>';
   const total=g.run.reduce((a,id)=>a+stepSecs(id),0);
   $('#sugNote').innerHTML=[g.run.length?`예상 ${dur(total)} · 단계 사이에선 직접 눌러 넘어가요`:'',...g.note].filter(Boolean).join('<br>');
   $('#go').textContent=done?'한 번 더 하기':'시작';$('#go').disabled=!g.run.length;$('#go').style.opacity=g.run.length?1:.5;
   $('#slotChips').innerHTML=Object.entries(SLOTS).map(([k,v])=>`<button class="chip" data-v="${k}" aria-pressed="${g.s===k}">${v}</button>`).join('')+(pick?'<button class="chip" data-v="">시간에 맞추기</button>':'');
-  const A=av(g.s);
-  $('#editTiles').innerHTML=A.length?A.map(id=>`<button class="tile" data-id="${id}" aria-pressed="${g.list.includes(id)}">${DEEP.includes(id)?'<span class="kind">치간</span>':''}${iconSvg(id)}<b>${T(id).name}</b></button>`).join(''):'<span class="muted">설정에서 이 시간대에 쓸 도구를 골라 주세요.</span>';
   renderRinse();renderCareDue();
 }
-$('#editT').onclick=()=>{const o=$('#editP').hidden;$('#editP').hidden=!o;$('#editT').setAttribute('aria-expanded',o)};
 $('#otherT').onclick=()=>{const o=$('#otherP').hidden;$('#otherP').hidden=!o;$('#otherT').setAttribute('aria-expanded',o)};
 $('#slotChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;pick=b.dataset.v||null;todayList=null;renderPlanner()};
-$('#editTiles').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;const id=b.dataset.id;let l=suggestion().list;
-  l=l.includes(id)?l.filter(x=>x!==id):[...l,id];if(id==='brush')l=l.filter(x=>x!=='ebrush');if(id==='ebrush')l=l.filter(x=>x!=='brush');todayList=sortR(l);renderPlanner()};
+$('#ficons').onclick=e=>{const b=e.target.closest('.tchip');if(!b)return;todayList=sortR(pickOne(suggestion().list,b.dataset.id));renderPlanner()};
 function renderRinse(){
   const n=Date.now(),a=D.rinseAt;
   $('#rinseCard').innerHTML=a&&n<a+3*3600e3?`<div class="card2 ${n>=a?'due':''}"><div class="r"><b>가글 ${n>=a?'할 시간이에요':hm(a)+'부터'}</b>${n>=a?'':`<span class="small muted">양치 후 30분 뒤</span>`}</div>
@@ -821,7 +829,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.bound){D.bounds[t.dataset.bound]=+t.value;save();renderSettings();renderPlanner()}});
 
 /* ---------- 설정 ---------- */
-const ownedHTML=()=>ORDER.map(id=>`<button class="tile" data-own="${id}" aria-pressed="${D.tools.includes(id)}">${DEEP.includes(id)?'<span class="kind">치간</span>':''}${iconSvg(id,1)}<b>${TR(id).name}</b><small>${D.tools.includes(id)?'가지고 있어요':''}</small></button>`).join('');
+const ownedHTML=()=>ORDER.filter(id=>id!=='tbrush').map(id=>`<button class="tile" data-own="${id}" aria-pressed="${D.tools.includes(id)}">${DEEP.includes(id)?'<span class="kind">치간</span>':''}${iconSvg(id,1)}<b>${TR(id).name}</b><small>${D.tools.includes(id)?'가지고 있어요':''}</small></button>`).join('');
 const hours=(k,from,to)=>`<select data-bound="${k}" aria-label="${SLOTS[k]} 시작 시각">${[...Array(to-from+1)].map((_,i)=>from+i).map(h=>`<option value="${h}" ${D.bounds[k]===h?'selected':''}>${h}시</option>`).join('')}</select>`;
 function slotsHTML(){
   const rng={am:`~ ${D.bounds.noon-1}:59`,noon:`${hours('noon',9,13)} ~ ${D.bounds.pm-1}:59`,pm:`${hours('pm',14,20)} ~`};
@@ -847,7 +855,7 @@ function onSet(e){
   const b=e.target.closest('[data-own],[data-av],[data-rt],[data-k],[data-reset]');if(!b)return;
   if(b.dataset.own){const id=b.dataset.own;if(D.tools.includes(id))D.tools=D.tools.filter(x=>x!==id);else D.tools=[...D.tools,id]}
   else if(b.dataset.av){const [s,id]=b.dataset.av.split(':'),c=D.slots[s];if(c.avail.includes(id)){c.avail=c.avail.filter(x=>x!==id);c.routine=c.routine.filter(x=>x!==id)}else c.avail=[...c.avail,id]}
-  else if(b.dataset.rt){const [s,id]=b.dataset.rt.split(':'),c=D.slots[s];if(c.routine.includes(id))c.routine=c.routine.filter(x=>x!==id);else{c.routine=[...c.routine,id];if(id==='brush')c.routine=c.routine.filter(x=>x!=='ebrush');if(id==='ebrush')c.routine=c.routine.filter(x=>x!=='brush')}}
+  else if(b.dataset.rt){const [s,id]=b.dataset.rt.split(':'),c=D.slots[s];c.routine=pickOne(c.routine,id)}
   else if(b.dataset.reset){D.unfit=[]}
   else{const k=b.dataset.k,v=b.dataset.v;D.set[k]=SIZES.includes(v)?v:+v}
   save();renderSettings();renderPlanner();renderTools();renderCare();
@@ -939,7 +947,7 @@ function between(){
   run.akey='';
   $('#dsvg').innerHTML=nd.kind==='big'?nd.big():anim(nd.kind==='gap'?nd.anim():n.id==='ebrush'?'ebrush':'roll');calm($('#dsvg'));
   $('#between').hidden=false;
-  $('#between').innerHTML=`<button class="btn main nextgo" data-b="next">▶ 다음: ${T(n.id).name} · ${n.id==='tongue'?'8회':dur(stepSecs(n.id))}</button>
+  $('#between').innerHTML=`<button class="btn main nextgo" data-b="next">▶ 다음: ${T(n.id).name} · ${(n.id==='tongue'||n.id==='tbrush')?'8회':dur(stepSecs(n.id))}</button>
     <div class="blinks"><button class="lnk" data-b="skipnext">이것도 건너뛰기</button>·<button class="lnk" data-b="end">여기서 끝내기</button></div>`;
   $('#between').dataset.nx=nx;$('#between').querySelector('.btn').focus();
 }
@@ -960,7 +968,7 @@ function finishRoutine(){
   renderStrip();renderCal();
   if(done.length)toast(!wasDeep&&isDeep(k)?'오늘의 정성 양치 완료! ✦':`${SLOTS[run.slot]} 루틴 기록 완료`);
 }
-function home(){keepAwake(false);document.body.classList.remove('running');if(run)cancelAnimationFrame(run.raf);run=null;if(history.state&&history.state.run)history.back();pick=null;todayList=null;$('#runner').hidden=true;$('#planner').hidden=false;$('#editP').hidden=$('#otherP').hidden=true;renderPlanner();renderStrip()}
+function home(){keepAwake(false);document.body.classList.remove('running');if(run)cancelAnimationFrame(run.raf);run=null;if(history.state&&history.state.run)history.back();pick=null;todayList=null;$('#runner').hidden=true;$('#planner').hidden=false;$('#otherP').hidden=true;renderPlanner();renderStrip()}
 function togglePause(){if(!run||run.phase!=='go')return;
   if(run.paused){run.paused=false;run.t0=now();$('#pause').textContent='⏸';$('#stage').classList.remove('is-paused');tick()}
   else{run.acc=el();run.paused=true;cancelAnimationFrame(run.raf);$('#pause').textContent='▶';$('#stage').classList.add('is-paused')}}
@@ -1044,17 +1052,33 @@ function renderCal(){
   $('#cal').innerHTML=h;
   let st=0;for(let d=new Date();;d.setDate(d.getDate()-1)){const k=keyOf(d);if(isDeep(k))st++;else if(k!==tk)break;if(st>3650)break}
   $('#stats').innerHTML=[[cnt,'이번 달 양치'],[`${two}<small style="font-size:.5em">/${past}일</small>`,'하루 2번 이상'],[`${deepN}<small style="font-size:.5em">/${past}일</small>`,'치간 청소한 날'],[`${st}일`,'치간 청소 연속']].map(([v,l])=>`<div class="stat"><b>${v}</b><span class="small muted">${l}</span></div>`).join('');
-  renderDetail();
+  renderDetail();renderLog();
 }
+const entryHTML=(e,k,i)=>`<div class="entry"><div><b>${SLOTS[e.slot]||''}</b> <span class="small muted">${e.start?hm(e.start)+'–':''}${hm(e.t)}${e.dur?` · ${dur(e.dur)}`:''}${e.timer?'':' · 직접 기록'}</span><div class="small">${e.tools.map(x=>T(x).name).join(' → ')}</div>${e.skipped&&e.skipped.length?`<div class="small muted">건너뜀: ${e.skipped.map(x=>T(x).name).join(', ')}</div>`:''}</div><button class="btn ghost sm delb" data-del="${k}|${i}">삭제</button></div>`;
+const dayLabel=k=>{const [y,m,d]=k.split('-').map(Number);return `${m}월 ${d}일 (${'일월화수목금토'[new Date(y,m-1,d).getDay()]})`};
+function delEntry(v){const [k,i]=v.split('|'),arr=dayEntries(k),e=arr[+i];if(!e)return;
+  if(!confirm(`${dayLabel(k)} ${SLOTS[e.slot]||''} 기록을 지울까요?\n지운 기록은 되돌릴 수 없어요.`))return;
+  arr.splice(+i,1);if(!arr.length)delete D.log[k];save();renderCal();renderStrip();renderPlanner();toast('기록을 지웠어요')}
+let logDays=10;
+function renderLog(){
+  const ks=Object.keys(D.log).filter(k=>D.log[k].length).sort().reverse();
+  $('#logList').innerHTML=ks.length?ks.slice(0,logDays).map(k=>`<div class="lday"><h3>${dayLabel(k)} ${isDeep(k)?'<span class="tag deep">정성 양치</span>':''}</h3>${D.log[k].map((e,i)=>entryHTML(e,k,i)).reverse().join('')}</div>`).join('')
+    +(ks.length>logDays?`<button class="btn ghost" id="logMore">이전 기록 더 보기 (${ks.length-logDays}일)</button>`:'')
+    :'<p class="muted">아직 기록이 없어요.</p>';
+  $('#logClear').hidden=!ks.length;
+}
+$('#logList').onclick=e=>{const x=e.target.closest('[data-del]');if(x)return delEntry(x.dataset.del);if(e.target.id==='logMore'){logDays+=10;renderLog()}};
+$('#logClear').onclick=()=>{if(!confirm('모든 양치 기록을 지울까요?\n관리 일정과 설정은 그대로 두고, 기록만 지워요. 되돌릴 수 없어요.'))return;D.log={};save();renderCal();renderStrip();renderPlanner();toast('기록을 모두 지웠어요')};
+$('#seeLog').onclick=()=>{location.hash='#calendar';setTimeout(()=>$('#logSec').scrollIntoView({block:'start'}),80)};
 function renderDetail(){
   const [,m,d]=sel.split('-').map(Number),es=dayEntries(sel);
   $('#detail').innerHTML=`<h3>${m}월 ${d}일 ${isDeep(sel)?'<span class="tag deep">정성 양치</span>':''}</h3>
-   ${es.length?es.map((e,i)=>`<div class="entry"><div><b>${SLOTS[e.slot]||''}</b> <span class="small muted">${e.start?hm(e.start)+'–':''}${hm(e.t)}${e.dur?` · ${dur(e.dur)}`:''}</span><div class="small">${e.tools.map(x=>T(x).name).join(' → ')}</div>${e.skipped&&e.skipped.length?`<div class="small muted">건너뜀: ${e.skipped.map(x=>T(x).name).join(', ')}</div>`:''}</div><button class="x" data-del="${i}" aria-label="기록 삭제">×</button></div>`).join(''):'<p class="muted">이 날은 기록이 없어요.</p>'}
+   ${es.length?es.map((e,i)=>entryHTML(e,sel,i)).join(''):'<p class="muted">이 날은 기록이 없어요.</p>'}
    <button class="btn" id="addday" style="margin-top:10px">이 날 기록 추가</button>`;
 }
 $('#cal').onclick=e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;renderCal()}};
 $('#detail').onclick=e=>{const x=e.target.closest('[data-del]');
-  if(x){const arr=dayEntries(sel);arr.splice(+x.dataset.del,1);if(!arr.length)delete D.log[sel];save();renderCal();renderStrip();renderPlanner();toast('기록을 지웠어요');return}
+  if(x)return delEntry(x.dataset.del);
   if(e.target.id==='addday')openSheet(sel)};
 $('#prev').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1);renderCal()};
 $('#next').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);renderCal()};
@@ -1161,7 +1185,7 @@ $('#instExt').onclick=openExt;$('#instExt2').onclick=openExt;$('#instLater').onc
 $('#qrImg').innerHTML=qrSvg(APPURL+'?from=qr',5);
 $('#qrShare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'오늘의 양치',text:'2분 양치 안내 앱',url:APPURL+'?from=qr'});return}await navigator.clipboard.writeText(APPURL+'?from=qr');toast('링크를 복사했어요')}catch(e){}};
 instRender();
-const APP_VER='1.4.1',APP_DATE='2026.12.06';
+const APP_VER='1.5.0',APP_DATE='2026.12.06';
 $('#appfoot').innerHTML=`<b>오늘의 양치</b> v${APP_VER} · ${APP_DATE} 업데이트 · ${isStand?'앱으로 실행 중':'웹에서 실행 중'}<br>국내외 치과 가이드라인 참고 · 의학적 진단을 대신하지 않아요`;
 if(FROMQR&&!isStand)openInst();else if(!D.onboarded)openOnb();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
